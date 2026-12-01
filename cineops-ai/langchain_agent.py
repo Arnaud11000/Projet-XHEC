@@ -38,4 +38,10 @@ messages = [
 
 response = llm_with_tools.invoke(messages)
 
+#.invoke permet de déclencher l'exécution d'un objet LangChain en lui fournissant des
+#données d'entrée.
 print(response.tool_calls)
+
+#Que ce soit avec la bibliothèque Ollama ou LangChain, Python envoie une requête HTTP au même serveur Ollama, 
+#avec le même modèle, les mêmes messages et les mêmes descriptions des outils. 
+#Le LLM sélectionne une fonction, renvoie son nom et ses arguments, mais la fonction n'est pas exécutée.

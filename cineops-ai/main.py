@@ -19,12 +19,10 @@ response = ollama.chat(
     options={"temperature": 0}
 )
 
-# 4. Validate and convert the JSON into a Python object
 request = CustomerRequest.model_validate_json(
     response.message.content
 )
 
-# 5. Display the extracted information
 print("Intent:", request.intent)
 print("Booking ID:", request.booking_id)
 print("Reason:", request.reason)
