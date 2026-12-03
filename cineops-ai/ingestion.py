@@ -24,7 +24,7 @@ response = ollama.embed(
 client = chromadb.PersistentClient(path="./chroma_db")
 
 collection = client.get_or_create_collection(
-    name="cinema_policies",
+    name="cinema_policy",
     embedding_function=None,
     configuration={"hnsw": {"space": "cosine"}}
 )
