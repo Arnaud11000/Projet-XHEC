@@ -33,3 +33,10 @@ for test in test_cases :
 accuracy = successes / len(test_cases)
 
 print("Retrieval success rate:", accuracy)
+
+#On observe une accuracy de 71.5%, qui va nous servir de baseline.
+#Les erreurs observées sont sur "Can I get my money back?" (retourne
+#le titre de la section, et pas l'info en elle-même), et sur "Does
+#the cinema have a swimming pool?", où il retourne le titre de la 
+#section information
+
