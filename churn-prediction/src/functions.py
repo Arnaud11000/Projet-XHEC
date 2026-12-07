@@ -3,6 +3,7 @@ import pandas as pd
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.compose import ColumnTransformer
+from sklearn.preprocessing import OneHotEncoder
 
 def prepare_data(df: pd.DataFrame):
 
@@ -22,15 +23,19 @@ def prepare_data(df: pd.DataFrame):
     return X_train, X_test, y_train, y_test
 
 
-def model_pipe(model, features: list[str]):
+def model_pipe(model, features: list[str], categorical: list[str]):
 
     preprocessor = ColumnTransformer([
-        ("scaler", StandardScaler(), features)
-    ])
+        ("scaler", StandardScaler(), features),
+        ("encoding", OneHotEncoder(handle_unknown="ignore"), categorical)
+    ]) #handle_unknown gère les catégories qui n'étaient pas présentes
+       #dans le train set quand on a fit transform, mais qui le sont dans
+       #le test set. par défaut c'est handle_unknown="error".
     pipe = Pipeline([
         ("preprocessor", preprocessor),
         ("model", model)
-    ])
+    ]) #par défaut, remainder="drop", donc les colonnes
+       #qui sont ni dans features, ni categorical, elles tej !
 
     return pipe
 
