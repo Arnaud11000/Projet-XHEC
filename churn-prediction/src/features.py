@@ -84,12 +84,13 @@ def rolling_sum(df_daily, column, window=7):
 
     return (
         df_daily.groupby("userId")[column]
-        .rolling(window)
-        .sum()
-        .groupby(level=0)
-        .shift(1)
+        .rolling(window, min_periods=1).sum()
+        .groupby(level=0).shift(1)
         .reset_index(level=0, drop=True)
-    )
+    ) #min_periods=1 allows to calcule sums
+      #even when the available historical data
+      #is lower than what asked by the window
+      #ex: window=14, but we only have 5 days.
 
 def compute_features(df_daily):
 
@@ -150,6 +151,82 @@ def compute_features(df_daily):
         / rolling_sum(df_daily, "n_sessions").replace(0, 1)
     )
 
+    # Multi-horizon activity
+
+    for k in [1, 14, 30]:
+
+        observed_days = (
+            df_daily.groupby("userId").cumcount().clip(upper=k)
+        ).replace(0, np.nan)
+        #cumcounts turns, for each user, each day into a number.
+        #J1 -> 0,.., J14 -> 13. .clip(upper=k) caps the number
+        #to k, which means that J15 -> 14, J16 -> 14,...
+        #Each 0 replaced by NaNs.
+
+        df_daily[f"avg_length_{k}d"] = (
+            rolling_sum(df_daily, "length", window=k)
+            / observed_days
+        )
+
+        df_daily[f"avg_sessions_{k}d"] = (
+            rolling_sum(df_daily, "n_sessions", window=k)
+            / observed_days
+        )
+
+    # Normalized linear trend
+        
+        g = df_daily.groupby("userId")["length"]
+    
+        df_daily["normalized_listening_trend_7d"] = (
+            -3 * g.shift(7)
+            -2 * g.shift(6)
+            -1 * g.shift(5)
+            +1 * g.shift(3)
+            +2 * g.shift(2)
+            +3 * g.shift(1)
+        ) / (28 * (df_daily["avg_length_7d"] + 1e-8))
+
+    # Logarithmic trends
+
+    for col in ["length", "n_sessions", "next_song"]:
+
+        recent = rolling_sum(df_daily, col, window=7)
+
+        previous = recent.groupby(df_daily["userId"]).shift(7)
+
+        df_daily[f"trend_{col}_7v7"] = (
+            np.log1p(recent) - np.log1p(previous)
+        )
+
+        df_daily.loc[
+            df_daily.groupby("userId").cumcount() < 14,
+            f"trend_{col}_7v7"
+        ] = np.nan
+
+
+    # Recency features
+
+    for col in [
+        "next_song",
+        "thumbs_down",
+        "downgrade",
+        "error",
+        "advertising"
+    ]:
+
+        last_day = df_daily["day"].where(df_daily[col] > 0)
+
+        last_day = last_day.groupby(df_daily["userId"]).ffill()
+
+        last_day = last_day.groupby(df_daily["userId"]).shift(1)
+
+        df_daily[f"days_since_last_{col}"] = (
+            (df_daily["day"] - last_day)
+            .dt.days
+            .fillna(30)
+            .clip(upper=30)
+        )     
+
     return df_daily
 
 
@@ -163,6 +240,36 @@ FEATURES = [
     "playlist_additions_per_song_7d",
     "friends_added_per_song_7d",
     "errors_per_session_7d"
+]
+
+# Multi-horizon activity
+
+FEATURES += [
+    "avg_length_1d",
+    "avg_length_14d",
+    "avg_length_30d",
+    "avg_sessions_1d",
+    "avg_sessions_14d",
+    "avg_sessions_30d"
+]
+
+# Behavioral trends
+
+FEATURES += [
+    "normalized_listening_trend_7d",
+    "trend_length_7v7",
+    "trend_n_sessions_7v7",
+    "trend_next_song_7v7"
+]
+
+# Recency
+
+FEATURES += [
+    "days_since_last_next_song",
+    "days_since_last_thumbs_down",
+    "days_since_last_downgrade",
+    "days_since_last_error",
+    "days_since_last_advertising"
 ]
 
 #Main function : the one that calls the others.

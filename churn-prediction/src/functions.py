@@ -5,6 +5,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import OneHotEncoder
 from sklearn.metrics import balanced_accuracy_score, roc_auc_score
+from sklearn.model_selection import GridSearchCV, StratifiedGroupKFold
 
 def prepare_data(df: pd.DataFrame):
 
@@ -41,33 +42,58 @@ def model_pipe(model, features: list[str], categorical: list[str]):
     return pipe
 
 
-def model_score(
+def model_cv_score(
         X_train,
-        X_test,
         y_train,
-        y_test,
-        model, 
-        num_features: list[str], 
-        cat_features: list[str]
+        model,
+        num_features: list[str],
+        cat_features: list[str],
+        param_grid: dict
     ):
 
     pipe = model_pipe(model, num_features, cat_features)
 
-    pipe.fit(X_train, y_train)
+    cv = StratifiedGroupKFold(
+        n_splits=3,
+        shuffle=True,
+        random_state=42
+    )
 
-    y_test_pred = pipe.predict(X_test)
-    y_test_proba = pipe.predict_proba(X_test)
+    #CV: we can't perform a classic K-fold cross validation for
+        #2 reasons:
+    
+        #1) we want the users to be distinct between the fit and the val
+        #set. A classic K-fold would lead to observations in the fit 
+        #and val set having the same users. In this case, as there is 
+        #high correlation between observations with the same user, the 
+        #estimation of the model would be overestimated.
+    
+        #2) we don't want to predict the churn of past observations using
+        #future observations. We must always make sure that the fit observations
+        #have cutoff dates preceding the ones of the val observations.
+    
+        #To make things simpler, we will tackle the first problem only.
+        #By creating fit and val folds with distinct users, we mitigate
+        #the issue of knowing the future to predict the past : it is no 
+        #problem to have future values of a completely user to predict 
+        #if a user will churn or not.
 
-    bal_acc_score = balanced_accuracy_score(y_test, y_test_pred)
-    roc = roc_auc_score(y_test, y_test_proba)[:,1]
+    grid = GridSearchCV(
+        estimator=pipe,
+        param_grid=param_grid,
+        cv=cv,
+        scoring="roc_auc",
+        n_jobs=-1,
+        verbose=2 #to check how things are going
+    )
 
-    return bal_acc_score, roc
+    grid.fit(X_train, y_train, groups=X_train["userId"])
 
-
+    return grid
 
 
 
 if __name__ == "__main__":
-    print ("To be executed in notebook 4")
+    print ("To be executed in notebook 4/5")
 
     
