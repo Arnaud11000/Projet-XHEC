@@ -1,0 +1,9 @@
+account_id,societe,offre,domaine,pays,admin_email
+ACC-1042,Bureau Lavigne,Pro,lavigne.fr,France,admin@lavigne.fr
+ACC-2201,Northwind Retail,Enterprise,northwind.co.uk,Royaume-Uni,it@northwind.co.uk
+ACC-3310,Atelier Solis,Starter,solis-atelier.fr,France,contact@solis-atelier.fr
+ACC-4418,Grupo Marin,Pro,grupomarin.es,Espagne,admin@grupomarin.es
+ACC-5502,Vertex Industries,Enterprise,vertex-ind.com,Etats-Unis,ops@vertex-ind.com
+ACC-6614,Cabinet Dorval,Pro,dorval-avocats.fr,France,secretariat@dorval-avocats.fr
+ACC-7725,Helios Sante,Enterprise,helios-sante.fr,France,dsi@helios-sante.fr
+ACC-8830,Studio Kappa,Starter,studiokappa.fr,France,hello@studiokappa.fr

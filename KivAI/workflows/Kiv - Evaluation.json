@@ -1,0 +1,159 @@
+{
+  "name": "Kivora - Evaluation",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "d72742dc-714b-4b75-b302-9dea3d293a99",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "c1bUOr0z89Euhq3h",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/c1bUOr0z89Euhq3h",
+          "cachedResultName": "Kivora - AI Customer Support"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "test_mode": true,
+            "ticket_id": "={{ $json.ticket_id }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "ticket_id",
+              "displayName": "ticket_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "test_mode",
+              "displayName": "test_mode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "boolean",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        672,
+        0
+      ],
+      "id": "fecf4edb-0a09-4628-a925-13d9ede0ec22",
+      "name": "Call 'Kivora - AI Customer Support'"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ \n{\nticket_id: $json.ticket_id,\ntest_mode: true\n} \n}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "bf25e05c-ffad-4450-900c-3c3a6ef41531",
+      "name": "Test inputs"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "I1MVet4MhfnZ6Pxh",
+          "mode": "list",
+          "cachedResultName": "Tickets",
+          "cachedResultUrl": "/projects/CQfznsTzmnwzx4eD/datatables/I1MVet4MhfnZ6Pxh"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": []
+        },
+        "limit": 10
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "9581a690-7651-4168-a1ca-1f795bccb537",
+      "name": "Test tickets"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Test tickets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Test inputs": {
+      "main": [
+        [
+          {
+            "node": "Call 'Kivora - AI Customer Support'",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Test tickets": {
+      "main": [
+        [
+          {
+            "node": "Test inputs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "4fb49e4e-aa46-49da-93a8-0a0c06fc3ac4",
+  "meta": {
+    "instanceId": "d2231495e0b024ae65fc55d9f59467129dbeccaf2a431184dc9312b46a6118d8"
+  },
+  "nodeGroups": [],
+  "id": "Bmt9ycyq76MIs4Mp",
+  "tags": []
+}

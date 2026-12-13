@@ -1,0 +1,779 @@
+{
+  "name": "Kivora - Human Review Dashboard",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Kivora - Support Center",
+        "formDescription": "Dashboard to review and process support tickets, according to their priority.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Agent name",
+              "fieldName": "agent_name",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "buttonLabel": "Access ticket queue"
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.7,
+      "position": [
+        0,
+        0
+      ],
+      "id": "17fdae56-0e2d-4e0d-9fd1-f12adf78fa58",
+      "name": "On form submission",
+      "webhookId": "562e9178-2fa1-43ba-8a28-ca3f6c4aea67"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "D80HU7BZwv6AVxmb",
+          "mode": "list",
+          "cachedResultName": "Human Review Queue",
+          "cachedResultUrl": "/projects/CQfznsTzmnwzx4eD/datatables/D80HU7BZwv6AVxmb"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "escalate_status",
+              "keyValue": "pending human review"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "866bed4a-1bf0-4f8f-9d3d-55e55571db63",
+      "name": "Get Pending Tickets"
+    },
+    {
+      "parameters": {
+        "sortFieldsUi": {
+          "sortField": [
+            {
+              "fieldName": "priority"
+            },
+            {
+              "fieldName": "date"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.sort",
+      "typeVersion": 1,
+      "position": [
+        448,
+        0
+      ],
+      "id": "9fc3106c-f5d1-4106-a6c0-677f60f86840",
+      "name": "Sort By Priority"
+    },
+    {
+      "parameters": {
+        "defineForm": "json",
+        "jsonOutput": "={{ [\n  {\n    fieldLabel: \"Select a ticket\",\n    fieldName: \"selected_ticket\",\n    fieldType: \"dropdown\",\n    fieldOptions: {\n      values: $('Sort By Priority').all().map(item => ({\n        option: item.json.priority + \" -- \" +\n                item.json.ticket_id + \" -- \" +\n                item.json.subject\n      }))\n    },\n    requiredField: true\n  }\n] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.6,
+      "position": [
+        672,
+        0
+      ],
+      "id": "90418718-7eef-4c5a-949c-679a830aa4ee",
+      "name": "Select Ticket",
+      "webhookId": "1d7a7b8b-ca00-453b-88f6-2ed9628b9586"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "D80HU7BZwv6AVxmb",
+          "mode": "list",
+          "cachedResultName": "Human Review Queue",
+          "cachedResultUrl": "/projects/CQfznsTzmnwzx4eD/datatables/D80HU7BZwv6AVxmb"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "ticket_id",
+              "keyValue": "={{ $json.selected_ticket.split(\" -- \")[1] }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        896,
+        0
+      ],
+      "id": "13efcc32-472d-4534-a2aa-dc85394c1d3b",
+      "name": "Get Selected Ticket"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "value": "D80HU7BZwv6AVxmb",
+          "mode": "list",
+          "cachedResultName": "Human Review Queue",
+          "cachedResultUrl": "/projects/CQfznsTzmnwzx4eD/datatables/D80HU7BZwv6AVxmb"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "ticket_id",
+              "keyValue": "={{ $('Get Selected Ticket').item.json.ticket_id}}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "prompt_injection": false,
+            "sensitive": false,
+            "escalate_status": "response drafted",
+            "agent_name": "={{ $('On form submission').item.json.agent_name }}",
+            "agent_response": "={{ $json.agent_response }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "ticket_id",
+              "displayName": "ticket_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "priority",
+              "displayName": "priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "account_id",
+              "displayName": "account_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "from",
+              "displayName": "from",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "prompt_injection",
+              "displayName": "prompt_injection",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "subject",
+              "displayName": "subject",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "body",
+              "displayName": "body",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "offre",
+              "displayName": "offre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "societe",
+              "displayName": "societe",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "category",
+              "displayName": "category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "language",
+              "displayName": "language",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "urgency",
+              "displayName": "urgency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "sensitive",
+              "displayName": "sensitive",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "escalate_reason",
+              "displayName": "escalate_reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "escalate_details",
+              "displayName": "escalate_details",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "escalate_status",
+              "displayName": "escalate_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "agent_name",
+              "displayName": "agent_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "agent_response",
+              "displayName": "agent_response",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1344,
+        0
+      ],
+      "id": "c3030972-c2fa-403d-95b4-7c6ff17b4de3",
+      "name": "Update HRQ"
+    },
+    {
+      "parameters": {
+        "fromEmail": "antoinenocif@gmail.com",
+        "toEmail": "arnaudviltrix@hotmail.com",
+        "subject": "={{  \"Re:\" + \" \" + $json.subject + \" - Kivora Support\"}}",
+        "emailFormat": "text",
+        "text": "={{ $('Review Ticket and Draft Response').item.json.agent_response }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1568,
+        0
+      ],
+      "id": "3b0d6ea9-553c-4968-a322-7ffb00595417",
+      "name": "Send an Email",
+      "webhookId": "e3ebf344-fdc3-4df4-bc7a-9224c5c1c9d2",
+      "credentials": {
+        "smtp": {
+          "id": "TYDPIFcM2AiMxhyr",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "defineForm": "json",
+        "jsonOutput": "={{ [\n  {\n    fieldType: \"html\",\n    html: `\n      <h3>${$json.ticket_id}</h3>\n      <p><b>Priority:</b> ${$json.priority}</p>\n      <p><b>Customer:</b> ${$json.societe}</p>\n      <p><b>Subscription:</b> ${$json.offre}</p>\n      <p><b>Escalation reason:</b> ${$json.escalate_reason}</p>\n    `\n  },\n  {\n  fieldType: \"html\",\n  html: \"<h4>Customer message</h4><p>\" +\n    String($json.body)\n      .replace(/&/g, \"&amp;\")\n      .replace(/</g, \"&lt;\")\n      .replace(/>/g, \"&gt;\")\n      .replace(/\\n/g, \"<br>\") +\n    \"</p>\"\n},\n  {\n    fieldLabel: \"Your response\",\n    fieldName: \"agent_response\",\n    fieldType: \"textarea\",\n    requiredField: true\n  }\n] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.6,
+      "position": [
+        1120,
+        0
+      ],
+      "id": "958a8049-93b0-4f59-b637-77bdb7e1d7ce",
+      "name": "Review Ticket and Draft Response",
+      "webhookId": "c891efc7-1350-455a-b6ca-73edfef2669c"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "value": "D80HU7BZwv6AVxmb",
+          "mode": "list",
+          "cachedResultName": "Human Review Queue",
+          "cachedResultUrl": "/projects/CQfznsTzmnwzx4eD/datatables/D80HU7BZwv6AVxmb"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "ticket_id",
+              "keyValue": "={{  $('Get Selected Ticket').item.json.ticket_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "prompt_injection": false,
+            "sensitive": false,
+            "escalate_status": "response sent",
+            "responded_at": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "ticket_id",
+              "displayName": "ticket_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "priority",
+              "displayName": "priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "account_id",
+              "displayName": "account_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "from",
+              "displayName": "from",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "prompt_injection",
+              "displayName": "prompt_injection",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "subject",
+              "displayName": "subject",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "body",
+              "displayName": "body",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "offre",
+              "displayName": "offre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "societe",
+              "displayName": "societe",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "category",
+              "displayName": "category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "language",
+              "displayName": "language",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "urgency",
+              "displayName": "urgency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "sensitive",
+              "displayName": "sensitive",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "escalate_reason",
+              "displayName": "escalate_reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "escalate_details",
+              "displayName": "escalate_details",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "escalate_status",
+              "displayName": "escalate_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "agent_name",
+              "displayName": "agent_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "agent_response",
+              "displayName": "agent_response",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "responded_at",
+              "displayName": "responded_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1792,
+        0
+      ],
+      "id": "9866a618-7e41-48af-9d0c-0f63eb35e583",
+      "name": "Update row(s)"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "Response sent successfully !",
+        "completionMessage": "The ticket has been processed and removed from the pending queue.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.6,
+      "position": [
+        2016,
+        0
+      ],
+      "id": "76efe072-fa72-427c-bcca-d32bde2d3b8d",
+      "name": "Response confirmation",
+      "webhookId": "65ba7b08-1e3a-46e8-aebf-615a4f54cc7d"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Get Pending Tickets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Pending Tickets": {
+      "main": [
+        [
+          {
+            "node": "Sort By Priority",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sort By Priority": {
+      "main": [
+        [
+          {
+            "node": "Select Ticket",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select Ticket": {
+      "main": [
+        [
+          {
+            "node": "Get Selected Ticket",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Selected Ticket": {
+      "main": [
+        [
+          {
+            "node": "Review Ticket and Draft Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update HRQ": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Review Ticket and Draft Response": {
+      "main": [
+        [
+          {
+            "node": "Update HRQ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send an Email": {
+      "main": [
+        [
+          {
+            "node": "Update row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row(s)": {
+      "main": [
+        [
+          {
+            "node": "Response confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "e541f30e-b3b9-4ae4-8d21-3b4f0c014b6d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d2231495e0b024ae65fc55d9f59467129dbeccaf2a431184dc9312b46a6118d8"
+  },
+  "nodeGroups": [],
+  "id": "lgcOpDoKEwQ7BQI3",
+  "tags": []
+}
