@@ -12,7 +12,7 @@ def build_daily_panel(path, start_date, end_date):
 
     df = pd.read_parquet(
         path,
-        columns=["userId", "time", "length", "page", "sessionId"]
+        columns=["userId", "time", "length", "page", "sessionId", "song", "artist"]
     )
 
     df["day"] = df["time"].dt.normalize()
@@ -33,7 +33,15 @@ def build_daily_panel(path, start_date, end_date):
         "advertising": "Roll Advert",
         "playlist_addition": "Add to Playlist",
         "friend_added": "Add Friend",
-        "error": "Error"
+        "error": "Error",
+        "submit_upgrade": "Submit Upgrade",
+        "submit_downgrade": "Submit Downgrade",
+        "help": "Help",
+        "logout": "Logout",
+        "settings": "Settings",
+        "save_settings": "Save Settings",
+        "upgrade": "Upgrade",
+        "home": "Home"
     }
 
     for col, page in events.items():
@@ -44,6 +52,59 @@ def build_daily_panel(path, start_date, end_date):
         .sum()
         .reset_index()
     )
+
+    df_listening = df[df["page"] == "NextSong"]
+    
+    df_diversity = (
+        df_listening.groupby(["userId", "day"])
+        .agg(
+            n_unique_artists=("artist", "nunique"),
+            n_unique_songs=("song", "nunique")
+        ).reset_index()
+    )
+
+    #Last session characteristics
+
+    df_sessions_stats = (
+    df.groupby(["userId", "sessionId", "day"])
+    .agg(
+        session_start=("time", "min"),
+        session_end=("time", "max"),
+        session_n_songs=("next_song", "sum"),
+        session_thumbs_down=("thumbs_down", "sum")
+    )
+    .reset_index()
+    )
+
+    df_sessions_stats["last_session_duration"] = (
+    df_sessions_stats["session_end"]
+        - df_sessions_stats["session_start"]
+    ).dt.total_seconds() / 60
+
+    df_sessions_stats["last_session_n_songs"] = (
+        df_sessions_stats["session_n_songs"]
+    )
+
+    df_sessions_stats["last_session_thumbs_down_ratio"] = (
+        df_sessions_stats["session_thumbs_down"]
+        / df_sessions_stats["session_n_songs"].replace(0, 1)
+    )
+
+    session_features = [
+    "last_session_duration",
+    "last_session_n_songs",
+    "last_session_thumbs_down_ratio"
+]
+
+    df_last_session = (
+        df_sessions_stats
+        .sort_values("session_end")
+        .drop_duplicates(["userId", "day"], keep="last")
+    )
+
+    df_last_session = df_last_session[
+        ["userId", "day"] + session_features
+    ]
 
     # Complete daily panel
     users = df[["userId"]].drop_duplicates()
@@ -66,11 +127,21 @@ def build_daily_panel(path, start_date, end_date):
         df_counts, on=["userId", "day"], how="left"
     )
 
+    df_daily = df_daily.merge(
+        df_diversity, on=["userId", "day"], how="left"
+    )
+
     df_daily = df_daily.fillna(0)
 
     df_daily = df_daily.sort_values(
         ["userId", "day"]
     ).reset_index(drop=True)
+
+    df_daily = df_daily.merge(
+    df_last_session,
+    on=["userId", "day"],
+    how="left"
+    )
 
     return df_daily
 
@@ -227,6 +298,92 @@ def compute_features(df_daily):
             .clip(upper=30)
         )     
 
+    #Volatility features
+
+    for col in ["length", "n_sessions"]:
+
+        rolling_std = (
+            df_daily.groupby("userId")[col]
+            .rolling(7)
+            .std()
+            .groupby(level=0)
+            .shift(1)
+            .reset_index(level=0, drop=True)
+        )
+
+        rolling_mean = rolling_sum(df_daily, col, window=7) / 7
+
+        df_daily[f"{col}_volatility_7d"] = (
+            rolling_std / (rolling_mean + 1e-8)
+        )
+
+    #Diversity features
+
+    songs_7d = rolling_sum(df_daily, "next_song", window=7)
+
+    df_daily["artist_diversity_7d"] = (
+        rolling_sum(df_daily, "n_unique_artists", window=7)
+        / songs_7d.replace(0, np.nan)
+    )
+
+    df_daily["song_diversity_7d"] = (
+        rolling_sum(df_daily, "n_unique_songs", window=7)
+        / songs_7d.replace(0, np.nan)
+    )
+
+    df_daily["n_upgrades_30d"] = rolling_sum(
+    df_daily, "submit_upgrade", window=30
+    )
+
+    df_daily["n_downgrades_30d"] = rolling_sum(
+        df_daily, "submit_downgrade", window=30
+    )
+
+    #Help page feature
+
+    df_daily["help_per_session_7d"] = (
+    rolling_sum(df_daily, "help", window=7)
+    / rolling_sum(df_daily, "n_sessions", window=7).replace(0, 1)
+    )
+
+    #Last session characteristics
+
+    for col in [
+    "last_session_duration",
+    "last_session_n_songs",
+    "last_session_thumbs_down_ratio"
+    ]:
+
+        df_daily[col] = (
+            df_daily.groupby("userId")[col].ffill()
+        )
+
+        df_daily[col] = (
+            df_daily.groupby("userId")[col].shift(1)
+        )
+
+    sessions_7d = rolling_sum(
+    df_daily, "n_sessions", window=7
+    ).replace(0, 1)
+
+    for col in [
+        "logout",
+        "settings",
+        "save_settings",
+        "upgrade",
+        "home"
+    ]:
+
+        df_daily[f"{col}_per_session_7d"] = (
+            rolling_sum(df_daily, col, window=7)
+            / sessions_7d
+        )
+
+        df_daily["songs_per_session_7d"] = (
+            rolling_sum(df_daily, "next_song", window=7)
+            / sessions_7d
+        )
+
     return df_daily
 
 
@@ -270,6 +427,46 @@ FEATURES += [
     "days_since_last_downgrade",
     "days_since_last_error",
     "days_since_last_advertising"
+]
+
+# Volatility
+
+FEATURES += [
+    "length_volatility_7d",
+    "n_sessions_volatility_7d"
+]
+
+#Instability in the subscription of the user
+
+FEATURES += [
+    "n_upgrades_30d",
+    "n_downgrades_30d"
+]
+
+#Diversity
+
+FEATURES += [
+    "artist_diversity_7d",
+    "song_diversity_7d"
+]
+
+FEATURES.append("help_per_session_7d")
+
+#Last session characteristics 
+
+FEATURES += [
+    "last_session_duration",
+    "last_session_n_songs",
+    "last_session_thumbs_down_ratio"
+]
+
+FEATURES += [
+    "logout_per_session_7d",
+    "settings_per_session_7d",
+    "save_settings_per_session_7d",
+    "upgrade_per_session_7d",
+    "home_per_session_7d",
+    "songs_per_session_7d"
 ]
 
 #Main function : the one that calls the others.

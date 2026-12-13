@@ -5,7 +5,11 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import OneHotEncoder
 from sklearn.metrics import balanced_accuracy_score, roc_auc_score
-from sklearn.model_selection import GridSearchCV, StratifiedGroupKFold
+from sklearn.model_selection import GridSearchCV, StratifiedGroupKFold, cross_val_score
+from sklearn.metrics import roc_curve
+import numpy as np
+from lightgbm import LGBMClassifier
+
 
 def prepare_data(df: pd.DataFrame):
 
@@ -92,6 +96,94 @@ def model_cv_score(
     return grid
 
 
+
+def optimal_ba_score(estimator, X, y):
+
+    proba = estimator.predict_proba(X)[:, 1]
+
+    fpr, tpr, thresholds = roc_curve(y, proba)
+
+    return (1 + np.max(tpr - fpr)) / 2
+
+#BA = 1/2(TPR + TNR) = 1/2(TPR + 1 - FPR)
+
+
+#Only difference with model_cv_score:
+#it's that the scoring is with respect to the 
+#balanced accuracy, not the AUROC anymore.
+
+def model_cv_score_ba(
+    X_train,
+    y_train,
+    model,
+    num_features: list[str],
+    cat_features: list[str],
+    param_grid: dict
+):
+
+    pipe = model_pipe(model, num_features, cat_features)
+
+    cv = StratifiedGroupKFold(
+        n_splits=3,
+        shuffle=True,
+        random_state=42
+    )
+
+    grid = GridSearchCV(
+        estimator=pipe,
+        param_grid=param_grid,
+        cv=cv,
+        scoring=optimal_ba_score,
+        n_jobs=-1,
+        verbose=2
+    )
+
+    grid.fit(
+        X_train,
+        y_train,
+        groups=X_train["userId"]
+    )
+
+    return grid
+
+
+
+def adversarial_validation(df_adv, features):
+
+    X = df_adv[features]
+    y = df_adv["is_test"]
+
+    model = LGBMClassifier(
+        n_estimators=200,
+        num_leaves=15,
+        min_child_samples=200,
+        learning_rate=0.05,
+        class_weight="balanced",
+        random_state=42,
+        verbosity=-1,
+        n_jobs=1
+    )
+
+    cv = StratifiedGroupKFold(
+        n_splits=3,
+        shuffle=True,
+        random_state=42
+    )
+
+    scores = cross_val_score(
+        model,
+        X,
+        y,
+        groups=df_adv["userId"],
+        cv=cv,
+        scoring="roc_auc",
+        n_jobs=-1
+    )
+
+    print("Mean AUROC:", scores.mean())
+    print("Std AUROC:", scores.std())
+
+    return scores.mean()
 
 if __name__ == "__main__":
     print ("To be executed in notebook 4/5")
