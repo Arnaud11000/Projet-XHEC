@@ -22,7 +22,7 @@ from rag_tools import retrieve_documents
 llm = ChatOllama(
     model="qwen3:4b",
     temperature=0.3,
-    reasoning=False,
+    reasoning=False, 
     num_predict=2048 #Limite par appel du Model Node. Si trop
     #restrictif, le modèle peut ne pas sortir de réponse finale.
 )
