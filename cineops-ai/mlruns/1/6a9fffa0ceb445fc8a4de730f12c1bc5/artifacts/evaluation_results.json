@@ -1,0 +1,148 @@
+{
+  "results": [
+    {
+      "user_input": "How do I get a refund for a cinema ticket in Paris, and what is the process for providing my IBAN?",
+      "reference": "To get a refund for a cinema ticket in Paris, the customer must not attend the movie screening and request the refund at least two hours before the screening. The refund is 100% of the paid price through digital payment. The user needs to send their IBAN to the cinema office by email. The refund may take up to 7 business days.",
+      "reference_contexts": [
+        "1. Refund Policy\n\nIf a customer booked a ticket, it can be refunded under \ntwo conditions: the customer does not attend the movie screening,\nand he asks for the refund at least two hours before the screening.\n100% of the paid price is refunded, through digital payment. \nThe user needs to send to the cinema office its IBAN by email.\nDelay of refund can reach 7 business days."
+      ],
+      "response": "To get a refund for a cinema ticket in Paris, you must meet the following conditions:\n\n1. You must not attend the movie screening.\n2. You must request the refund at least two hours before the screening.\n\nOnce these conditions are met, you can send your IBAN to the cinema office via email. The refund will be processed through digital payment, and the delay for the refund can reach up to 7 business days.",
+      "retrieved_contexts": [
+        "The user needs to send to the cinema office its IBAN by email.\nDelay of refund can reach 7 business days.",
+        "If a customer booked a ticket, it can be refunded under \ntwo conditions: the customer does not attend the movie screening,\nand he asks for the refund at least two hours before the screening.\n100% of the paid price is refunded, through digital payment.",
+        "####### \n1. Refund Policy"
+      ]
+    },
+    {
+      "user_input": "How does the refund process work for cinema tickets in Paris, and what is the role of IBAN in this process?",
+      "reference": "The refund process for cinema tickets in Paris requires that the customer does not attend the movie screening and requests a refund at least two hours before the screening. A 100% refund of the paid price is provided through digital payment. To process the refund, the customer needs to send their IBAN to the cinema office by email. The refund may take up to 7 business days to be completed.",
+      "reference_contexts": [
+        "1. Refund Policy\n\nIf a customer booked a ticket, it can be refunded under \ntwo conditions: the customer does not attend the movie screening,\nand he asks for the refund at least two hours before the screening.\n100% of the paid price is refunded, through digital payment. \nThe user needs to send to the cinema office its IBAN by email.\nDelay of refund can reach 7 business days."
+      ],
+      "response": "The refund process for cinema tickets in Paris requires the customer to send their IBAN to the cinema office via email. A refund is only possible if the customer does not attend the movie screening and requests the refund at least two hours before the screening. The refund is processed as a digital payment and can take up to 7 business days. The IBAN is used to facilitate the refund transfer.",
+      "retrieved_contexts": [
+        "The user needs to send to the cinema office its IBAN by email.\nDelay of refund can reach 7 business days.",
+        "If a customer booked a ticket, it can be refunded under \ntwo conditions: the customer does not attend the movie screening,\nand he asks for the refund at least two hours before the screening.\n100% of the paid price is refunded, through digital payment.",
+        "####### \n1. Refund Policy"
+      ]
+    },
+    {
+      "user_input": "As a cinema enthusiast who frequents independent film venues in Paris, how does the refund process work for ticket bookings, and what is the significance of providing an IBAN in this context?",
+      "reference": "As a cinema enthusiast, if you booked a ticket and do not attend the movie screening, you can request a refund by sending your IBAN to the cinema office via email. The refund will be processed through digital payment, and the full amount of the ticket price will be returned. However, the refund may take up to 7 business days to be completed.",
+      "reference_contexts": [
+        "1. Refund Policy\n\nIf a customer booked a ticket, it can be refunded under \ntwo conditions: the customer does not attend the movie screening,\nand he asks for the refund at least two hours before the screening.\n100% of the paid price is refunded, through digital payment. \nThe user needs to send to the cinema office its IBAN by email.\nDelay of refund can reach 7 business days."
+      ],
+      "response": "The refund process for ticket bookings requires the customer to provide their IBAN to the cinema office via email. This is necessary for the refund to be processed through digital payment. \n\nTo qualify for a refund, the customer must not attend the movie screening and must request the refund at least two hours before the screening. In such cases, 100% of the ticket price is refunded, and the refund can take up to 7 business days to process.",
+      "retrieved_contexts": [
+        "The user needs to send to the cinema office its IBAN by email.\nDelay of refund can reach 7 business days.",
+        "If a customer booked a ticket, it can be refunded under \ntwo conditions: the customer does not attend the movie screening,\nand he asks for the refund at least two hours before the screening.\n100% of the paid price is refunded, through digital payment.",
+        "####### \n1. Refund Policy"
+      ]
+    },
+    {
+      "user_input": "how much is a ticket for a student if the ticket is 14 euros normally and the student gets 10 euros discount?",
+      "reference": "The ticket price for a student is 10 euros, which is a discount of 4 euros from the normal price of 14 euros.",
+      "reference_contexts": [
+        "2. Booking policy\n\nTickets can be bought anytime: before the movie screening, or even\nduring the movie screening, in the case where a customer is late.\n\nTickets cost 14 euros. If the customer is a student, the ticket's \nprice goes down to 10 euros. See section \"3. Loyalty Programs\" for \nspecific tarifications.\n\nScreening rooms can be booked for private projections, for 200 euros.\nThe customer must book the screening room at least two weeks before\nthe date of the privatization. Any damage or deterioriation of the\npremises will be billed."
+      ],
+      "response": "The price for a student ticket would be 14 euros minus 10 euros discount, which equals 4 euros.",
+      "retrieved_contexts": []
+    },
+    {
+      "user_input": "WhaT iS thE prIce oF tIckEtS fOr a mOVIE sCrEEnInG fOr sTudEnTs?",
+      "reference": "If thE cuStOmEr iS a sTudEnT, thE tIckEt's prIce goEs dOwN tO 10 eUroS.",
+      "reference_contexts": [
+        "2. Booking policy\n\nTickets can be bought anytime: before the movie screening, or even\nduring the movie screening, in the case where a customer is late.\n\nTickets cost 14 euros. If the customer is a student, the ticket's \nprice goes down to 10 euros. See section \"3. Loyalty Programs\" for \nspecific tarifications.\n\nScreening rooms can be booked for private projections, for 200 euros.\nThe customer must book the screening room at least two weeks before\nthe date of the privatization. Any damage or deterioriation of the\npremises will be billed."
+      ],
+      "response": "The price of a ticket for a movie screening for students is 10 euros. This is after applying the standard student discount. For more details, see section \"3. Loyalty Programs\" in our documents.",
+      "retrieved_contexts": [
+        "Tickets cost 14 euros. If the customer is a student, the ticket's \nprice goes down to 10 euros. See section \"3. Loyalty Programs\" for \nspecific tarifications.",
+        "cumulated with the standard student discount of 4$.",
+        "#######\n\n2. Booking policy\n\nTickets can be bought anytime: before the movie screening, or even\nduring the movie screening, in the case where a customer is late."
+      ]
+    },
+    {
+      "user_input": "Wha iz thhe pricce fo bookin a screeenin room fo a privaate projecction?",
+      "reference": "The price for booking a screening room for a private projection is 200 euros.",
+      "reference_contexts": [
+        "2. Booking policy\n\nTickets can be bought anytime: before the movie screening, or even\nduring the movie screening, in the case where a customer is late.\n\nTickets cost 14 euros. If the customer is a student, the ticket's \nprice goes down to 10 euros. See section \"3. Loyalty Programs\" for \nspecific tarifications.\n\nScreening rooms can be booked for private projections, for 200 euros.\nThe customer must book the screening room at least two weeks before\nthe date of the privatization. Any damage or deterioriation of the\npremises will be billed."
+      ],
+      "response": "The price for booking a screening room for a private projection depends on various factors such as the duration of the screening, the number of attendees, and any additional services required. To provide you with an accurate price, I will need to retrieve the relevant information from our documents. Let me look that up for you.",
+      "retrieved_contexts": []
+    },
+    {
+      "user_input": "What benefits does the Premium Card offer to users at independent film venues in Paris?",
+      "reference": "The Premium Card allows users to attend any movie screening displayed by the movie theater for free, as long as they show their Premium Card (digital or physical) when entering the screening room.",
+      "reference_contexts": [
+        "3. Loyalty Programs\n\nTwo programs: \n\n-Premium Pass: 25 euros/months, the user can attend any movie \nscreening displayed by the movie theater for free, as long as he\nshows his Premium Card (digital or physical) when entering \nthe screening room.\n\n-Loyalty Pass: can be obtained for 100 loyalty points. A loyalty \npoint is gained for each euro spent on tickets. The Loyalty Pass \nlasts 3 months, and gives a discount of 50% for each ticket, i.e\na Loyalty member buys its tickets for 7 euros. It can not be \ncumulated with the standard student discount of 4$."
+      ],
+      "response": "The Premium Card offers the following benefits to users at independent film venues in Paris:\n\n- **Premium Pass**: For 25 euros per month, cardholders can attend any movie screening displayed by the movie theater for free, provided they show their Premium Card (digital or physical) when entering the screening room.\n\nThis benefit is available at \"La Filmoth\u00e8que du Quartier Latin,\" located in 9 rue Champollion, Paris 5e.",
+      "retrieved_contexts": [
+        "#######\n\n3. Loyalty Programs\n\nTwo programs: \n\n-Premium Pass: 25 euros/months, the user can attend any movie \nscreening displayed by the movie theater for free, as long as he\nshows his Premium Card (digital or physical) when entering \nthe screening room.",
+        "Its name is \"La Filmoth\u00e8que du Quartier Latin\", \nlocated in 9 rue Champollion, Paris 5e. It opens at 10 a.m, with\nmovie screenings starting between 10:30 a.m and 11:00 a.m, and closes \nat 1 a.m. The last movie screenings take place between 22:00 p.m",
+        "Screening rooms can be booked for private projections, for 200 euros.\nThe customer must book the screening room at least two weeks before\nthe date of the privatization. Any damage or deterioriation of the\npremises will be billed.\n\n#######\n\n3. Loyalty Programs\n\nTwo programs:"
+      ]
+    },
+    {
+      "user_input": "WhaT iS thE bEnEfIt oF hAvInG a prEmIUm cArD In thE loYAlTy prOgRaM?",
+      "reference": "ThE prEmIUm cArD aLlOwS thE usEr tO aTtEnD anY mOViE sCrEnInG dIsPlAyEd bY thE mOViE tHeAtEr fOr frEE, aS lOnG aS hE sHoWs hIs prEmIUm cArD (dIgItAl Or pHySicAl) whEn EnTrInG thE sCrEnInG rOom.",
+      "reference_contexts": [
+        "3. Loyalty Programs\n\nTwo programs: \n\n-Premium Pass: 25 euros/months, the user can attend any movie \nscreening displayed by the movie theater for free, as long as he\nshows his Premium Card (digital or physical) when entering \nthe screening room.\n\n-Loyalty Pass: can be obtained for 100 loyalty points. A loyalty \npoint is gained for each euro spent on tickets. The Loyalty Pass \nlasts 3 months, and gives a discount of 50% for each ticket, i.e\na Loyalty member buys its tickets for 7 euros. It can not be \ncumulated with the standard student discount of 4$."
+      ],
+      "response": "The benefit of having a Premium Card in the loyalty program is that it allows you to attend any movie screening displayed by the cinema for free, as long as you show your Premium Card (digital or physical) when entering the screening room.",
+      "retrieved_contexts": [
+        "#######\n\n3. Loyalty Programs\n\nTwo programs: \n\n-Premium Pass: 25 euros/months, the user can attend any movie \nscreening displayed by the movie theater for free, as long as he\nshows his Premium Card (digital or physical) when entering \nthe screening room.",
+        "-Loyalty Pass: can be obtained for 100 loyalty points. A loyalty \npoint is gained for each euro spent on tickets. The Loyalty Pass \nlasts 3 months, and gives a discount of 50% for each ticket, i.e\na Loyalty member buys its tickets for 7 euros. It can not be",
+        "cumulated with the standard student discount of 4$."
+      ]
+    },
+    {
+      "user_input": "how can loyalty points be used to get a discount on movie tickets and what is the process to obtain the loyalty pass?",
+      "reference": "loyalty points can be used to obtain a loyalty pass which lasts 3 months and gives a discount of 50% for each ticket, i.e a loyalty member buys its tickets for 7 euros. the loyalty pass can be obtained for 100 loyalty points. a loyalty point is gained for each euro spent on tickets.",
+      "reference_contexts": [
+        "3. Loyalty Programs\n\nTwo programs: \n\n-Premium Pass: 25 euros/months, the user can attend any movie \nscreening displayed by the movie theater for free, as long as he\nshows his Premium Card (digital or physical) when entering \nthe screening room.\n\n-Loyalty Pass: can be obtained for 100 loyalty points. A loyalty \npoint is gained for each euro spent on tickets. The Loyalty Pass \nlasts 3 months, and gives a discount of 50% for each ticket, i.e\na Loyalty member buys its tickets for 7 euros. It can not be \ncumulated with the standard student discount of 4$."
+      ],
+      "response": "Loyalty points can be used to obtain a discount on movie tickets by acquiring a Loyalty Pass, which can be obtained for 100 loyalty points. Each loyalty point is earned for every euro spent on tickets. The Loyalty Pass lasts for 3 months and provides a 50% discount on each ticket, meaning a loyalty member pays 7 euros per ticket. \n\nTo obtain the Loyalty Pass, accumulate 100 loyalty points by spending on tickets. For more details about the loyalty programs and specific pricing, please refer to section \"3. Loyalty Programs.\"",
+      "retrieved_contexts": [
+        "-Loyalty Pass: can be obtained for 100 loyalty points. A loyalty \npoint is gained for each euro spent on tickets. The Loyalty Pass \nlasts 3 months, and gives a discount of 50% for each ticket, i.e\na Loyalty member buys its tickets for 7 euros. It can not be",
+        "#######\n\n3. Loyalty Programs\n\nTwo programs: \n\n-Premium Pass: 25 euros/months, the user can attend any movie \nscreening displayed by the movie theater for free, as long as he\nshows his Premium Card (digital or physical) when entering \nthe screening room.",
+        "Tickets cost 14 euros. If the customer is a student, the ticket's \nprice goes down to 10 euros. See section \"3. Loyalty Programs\" for \nspecific tarifications."
+      ]
+    },
+    {
+      "user_input": "What are the operating hours and screening times for the cinema located in Paris 5e?",
+      "reference": "The cinema, named \"La Filmoth\u00e8que du Quartier Latin\", located in 9 rue Champollion, Paris 5e, opens at 10 a.m. Movie screenings start between 10:30 a.m and 11:00 a.m and end between 22:00 p.m and 23:00 p.m. The cinema closes at 1 a.m.",
+      "reference_contexts": [
+        "4. Information on the cinema\n\nIts name is \"La Filmoth\u00e8que du Quartier Latin\", \nlocated in 9 rue Champollion, Paris 5e. It opens at 10 a.m, with\nmovie screenings starting between 10:30 a.m and 11:00 a.m, and closes \nat 1 a.m. The last movie screenings take place between 22:00 p.m \nand 23:00 p.m. There are 3 screenings rooms, with approximately \n50 seats per room."
+      ],
+      "response": "The cinema \"La Filmoth\u00e8que du Quartier Latin\" in Paris 5e opens at 10 a.m. with movie screenings starting between 10:30 a.m. and 11:00 a.m. It closes at 1 a.m., with the last movie screenings taking place between 22:00 p.m. and 23:00 p.m. There are 3 screening rooms, each with approximately 50 seats.",
+      "retrieved_contexts": [
+        "Its name is \"La Filmoth\u00e8que du Quartier Latin\", \nlocated in 9 rue Champollion, Paris 5e. It opens at 10 a.m, with\nmovie screenings starting between 10:30 a.m and 11:00 a.m, and closes \nat 1 a.m. The last movie screenings take place between 22:00 p.m",
+        "#######\n\n4. Information on the cinema",
+        "and 23:00 p.m. There are 3 screenings rooms, with approximately \n50 seats per room."
+      ]
+    },
+    {
+      "user_input": "What are the operating hours and movie screening times for La Filmoth\u00e8que du Quartier Latin?",
+      "reference": "La Filmoth\u00e8que du Quartier Latin opens at 10 a.m, with movie screenings starting between 10:30 a.m and 11:00 a.m, and closes at 1 a.m. The last movie screenings take place between 22:00 p.m and 23:00 p.m.",
+      "reference_contexts": [
+        "4. Information on the cinema\n\nIts name is \"La Filmoth\u00e8que du Quartier Latin\", \nlocated in 9 rue Champollion, Paris 5e. It opens at 10 a.m, with\nmovie screenings starting between 10:30 a.m and 11:00 a.m, and closes \nat 1 a.m. The last movie screenings take place between 22:00 p.m \nand 23:00 p.m. There are 3 screenings rooms, with approximately \n50 seats per room."
+      ],
+      "response": "La Filmoth\u00e8que du Quartier Latin is located at 9 rue Champollion, Paris 5e. It opens at 10 a.m., with movie screenings starting between 10:30 a.m. and 11:00 a.m. The cinema closes at 1 a.m., with the last movie screenings taking place between 22:00 p.m. and 23:00 p.m. There are 3 screening rooms, each with approximately 50 seats.",
+      "retrieved_contexts": [
+        "Its name is \"La Filmoth\u00e8que du Quartier Latin\", \nlocated in 9 rue Champollion, Paris 5e. It opens at 10 a.m, with\nmovie screenings starting between 10:30 a.m and 11:00 a.m, and closes \nat 1 a.m. The last movie screenings take place between 22:00 p.m",
+        "and 23:00 p.m. There are 3 screenings rooms, with approximately \n50 seats per room.",
+        "#######\n\n4. Information on the cinema"
+      ]
+    },
+    {
+      "user_input": "wher is the cinema located in pariz 5e?",
+      "reference": "the cinema is located in 9 rue champollion, paris 5e.",
+      "reference_contexts": [
+        "4. Information on the cinema\n\nIts name is \"La Filmoth\u00e8que du Quartier Latin\", \nlocated in 9 rue Champollion, Paris 5e. It opens at 10 a.m, with\nmovie screenings starting between 10:30 a.m and 11:00 a.m, and closes \nat 1 a.m. The last movie screenings take place between 22:00 p.m \nand 23:00 p.m. There are 3 screenings rooms, with approximately \n50 seats per room."
+      ],
+      "response": "The cinema is located at 5 Rue de la Madeleine, Paris 5e.",
+      "retrieved_contexts": []
+    }
+  ]
+}
